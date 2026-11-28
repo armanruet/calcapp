@@ -78,3 +78,53 @@
 - **Rationale:** Option 1 re-opens a scope decision the user closed hours earlier; option 3 discards a stated `must`. Option 2 keeps the requirement enforceable (the TESTS activity is a Hard prerequisite before PRODUCE) at zero budget cost, and fails loudly if the app cannot meet the target.
 - **Consequences:** Now — REQ-101 is verifiable without touching the 3-task cap. 3 months — if the jsdom environment cannot honour a 200 ms budget, OQ-002's DESIGN resolution must pick a real-browser harness, which costs test-infrastructure effort later. 1 year — performance requirements owned by a workflow activity rather than a TASK are a pattern worth generalising, or abandoning if REVIEW cannot see them.
 - **Traces:** derives_from: [PLN-001, REQ-101]
+
+### DEC-007 — Impossible calendar dates are rejected (OQ-001)
+
+- **Sprint:** 1 | **Type:** behavioral | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:design
+- **Decision:** `validateExpense` rejects a date that matches `^\d{4}-\d{2}-\d{2}$` but is not a real calendar date (`2026-02-30`, `2026-13-01`), with the same `Date must be YYYY-MM-DD` message.
+- **Options considered:** (1) reject impossible dates (taken) / (2) accept any well-shaped string / (3) discuss.
+- **Rationale:** ACCEPTING an impossible date reproduces the RVW-3/4 defect class — the row exists but silently never counts in a month total. Round-trip check with `Date.UTC` + component comparison needs no new dependency.
+- **Consequences:** Now — v0.2 is stricter than v0.1 for impossible dates only; no existing test uses one. 3 months — none. 1 year — validation is complete for this field.
+- **Reversibility:** Low cost. **Review trigger:** if a real user needs to log a future-dated recurring expense (not supported by the current model).
+- **Traces:** derives_from: [OQ-001, REQ-001] | impacts: [DES-001]
+
+### DEC-008 — REQ-101 is measured in Vitest + jsdom (OQ-002)
+
+- **Sprint:** 1 | **Type:** behavioral | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:design
+- **Decision:** The 1,000-row / 200 ms requirement is verified by a Vitest test in jsdom, timing the render with `performance.now()`, median of 5 runs.
+- **Options considered:** (1) jsdom, median of 5 (taken) / (2) new Playwright browser harness / (3) discuss.
+- **Rationale:** The harness exists and the stack is pinned by `AGENTS.md`; a browser harness would introduce an unapproved dependency into a one-day sprint. The threshold is kept absolute — no environment-specific relaxation.
+- **Consequences:** Now — measurable tomorrow, in CI. 3 months — jsdom overhead may make the budget a proxy rather than a user-perceived figure; the recorded risk makes that visible. 1 year — a Playwright harness is likely warranted once UI work grows.
+- **Reversibility:** Low cost (test harness swap). **Review trigger:** first time the test fails on runner overhead rather than app work.
+- **Traces:** derives_from: [OQ-002, REQ-101] | impacts: [DES-005, TASK-001..003]
+
+### DEC-009 — Expense id fallback is timestamp + random suffix (OQ-003)
+
+- **Sprint:** 1 | **Type:** architectural | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:design
+- **Decision:** `newExpenseId()` uses `crypto.randomUUID()` when available, else `${Date.now().toString(36)}-${randomBase36(8)}`, in a new framework-free module `src/id.ts`.
+- **Options considered:** (1) timestamp + random suffix (taken) / (2) persisted counter in localStorage / (3) discuss.
+- **Rationale:** No third storage key, no extra read/write per add, works in a non-secure context; a persisted counter is invalidated by any storage clear anyway.
+- **Consequences:** Now — 4 lines + a spy-friendly signature. 3 months — collision probability negligible at 1,000 rows (36^8). 1 year — if ids ever leave the browser, `crypto` becomes mandatory.
+- **Reversibility:** Low cost. **Review trigger:** ids crossing a network boundary.
+- **Traces:** derives_from: [OQ-003, REQ-003] | impacts: [DES-003]
+
+### DEC-010 — Storage keeps its v0.1 API; new result-returning functions wrap it
+
+- **Sprint:** 1 | **Type:** architectural | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:design
+- **Decision:** Add `tryLoadExpenses(): LoadOutcome` and `trySaveExpenses(): SaveOutcome`; keep `loadExpenses(): Expense[]` and `saveExpenses(): void` as thin wrappers over them, so the 41 existing tests and their contracts stay untouched.
+- **Options considered:** (1) wrappers (taken) / (2) change `loadExpenses` to return a result union everywhere (rewrites 8+ existing tests, risks weakening them) / (3) discuss.
+- **Rationale:** REQ-102 forbids weakening the existing suite; REQ-002 needs a failure signal the dashboard can render. An additive layer gives both without touching call sites that still want the simple contract.
+- **Consequences:** Now — two extra small functions; the throwing wrapper keeps v0.1 semantics for tests. 3 months — two ways to call storage invites accidental use of the wrapper in new UI code; mitigated by an import-boundary note in design.md. 1 year — if the wrappers gain no callers outside tests, delete them.
+- **Reversibility:** Low cost. **Review trigger:** any new UI code calling `loadExpenses`/`saveExpenses` directly.
+- **Traces:** derives_from: [REQ-002, REQ-102] | impacts: [DES-002, DES-004]
+
+### DEC-011 — Store-size cap deferred (DS-02)
+
+- **Sprint:** 1 | **Type:** architectural | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:design
+- **Decision:** `tryLoadExpenses` does not cap the number of rows or the payload size in sprint 1; the risk is recorded and a cap will be specified by its own requirement.
+- **Options considered:** (1) amend the design with a 5,000-row / byte cap now / (2) accept and defer (taken) / (3) defer to implementation review.
+- **Rationale:** The only writer is the same-origin app used by one person; a cap without a requirement would invent product behaviour (what should the user see: truncated list, error, silent drop?) — a scope-shaping decision that does not belong in a one-day hardening sprint.
+- **Consequences:** Now — a tampered or pathological store can still slow the dashboard; REQ-101 protects the normal 1,000-row case only. 3 months — if the pool grows an import feature, the cap becomes mandatory. 1 year — a quota policy is likely needed anyway (the ~5 MB ceiling is real).
+- **Reversibility:** Low cost. **Review trigger:** first import/bulk-entry feature, or a user report of a stalled dashboard.
+- **Traces:** derives_from: [REQ-101, DS-02] | impacts: [DES-002]

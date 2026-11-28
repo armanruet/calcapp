@@ -133,35 +133,35 @@ later sprint's PLAN via the pool.
 - **OQ-001** — Should a well-shaped but impossible date (`2026-02-30`, `2026-13-01`) be rejected, or does shape-only validation suffice for v0.2?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-001
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-11-28"
+  - resolved_in: DESIGN
+  - answer: "Rejected: a ^\\d{4}-\\d{2}-\\d{2}$ string must also be a real calendar date; 2026-02-30 and 2026-13-01 fail with the same message."
+  - answered_by: agent
+  - confidence: High
+  - traces: [DEC-007]
 
 - **OQ-002** — Which environment carries REQ-101's 200 ms threshold: jsdom in Vitest (CI, slower than a browser) or a real browser run? The target is a product requirement; jsdom is a proxy.
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-101
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-11-28"
+  - resolved_in: DESIGN
+  - answer: "Vitest + jsdom, render measured with performance.now(), median of 5 runs, threshold 200 ms; jsdom is accepted as a proxy with the overhead risk recorded (DES-005)."
+  - answered_by: agent
+  - confidence: Moderate
+  - traces: [DEC-008]
 
 - **OQ-003** — Id fallback shape for REQ-003: timestamp + random suffix, or a persisted counter? Uniqueness must survive a browser restart.
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-003
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-11-28"
+  - resolved_in: DESIGN
+  - answer: "crypto.randomUUID when available, else Date.now().toString(36) + '-' + 8 random base-36 chars (src/id.ts); no persisted counter."
+  - answered_by: agent
+  - confidence: High
+  - traces: [DEC-009]

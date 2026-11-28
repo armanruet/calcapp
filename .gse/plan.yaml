@@ -36,8 +36,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-11-28T19:43:00"
       notes: "5 REQs (3 FR with Given/When/Then, REQ-101 perf NFR, REQ-102 no-regression); 11 analyst findings resolved or deferred; 3 OQs routed to DESIGN"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-11-28T19:48:00"
+      notes: "DES-001..006 + DEC-007..011; 3 OQs resolved; security pass: 3 MEDIUM (2 amended, 1 accepted/DEC-011), 3 LOW notes"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped:
     - activity: collect
       reason: "Not run — project adopted at v0.1; backlog seeded from docs/review.md and npm audit"
@@ -45,7 +48,7 @@ workflow:
       reason: "Not run — project adopted at v0.1; gap analysis deferred to REQS on the three selected findings"
 
 coherence:
-  last_evaluated: "2026-11-28T19:43:00"
+  last_evaluated: "2026-11-28T19:48:00"
   scope_changes:
     - timestamp: "2026-11-28T19:42:00"
       trigger: plan-gate
@@ -62,4 +65,4 @@ risks:
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
 created: "2026-11-28T19:42:00"
-updated: "2026-11-28T19:43:00"
+updated: "2026-11-28T19:48:00"

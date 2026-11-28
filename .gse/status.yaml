@@ -79,9 +79,17 @@ workflow_observations:
     timestamp: "2026-11-28T19:43:00"
     sprint: 1
     summarized: false
+  - axis: quality_trends
+    moment: "/gse:design closure"
+    observation: "Security pass surfaced a class of finding the REQs missed: stored data was validated weaker than form input (DS-01). The REQS coverage matrix had deferred 'XSS/escaping re-test' — the real gap was input re-validation on read, now amended in DES-002."
+    evidence: "design.md## Security Notes; DES-002 security amendment"
+    severity: info
+    timestamp: "2026-11-28T19:48:00"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:reqs"
-last_activity_timestamp: "2026-11-28T19:43:00"
+last_activity: "/gse:design"
+last_activity_timestamp: "2026-11-28T19:48:00"
 
 activity_history:
   - activity: plan
@@ -92,6 +100,10 @@ activity_history:
     completed_at: "2026-11-28T19:43:00"
     sprint: 1
     notes: "REQ-001..003 (Given/When/Then) + REQ-101 perf (<200 ms / 1,000 rows) + REQ-102 no-regression; analyst RQ-01..RQ-11 triaged; OQ-001..003 routed to DESIGN"
+  - activity: design
+    completed_at: "2026-11-28T19:48:00"
+    sprint: 1
+    notes: "DES-001..006, DEC-007..011, 6 interface contracts; OQ-001..003 resolved; security pass DS-01..06 triaged"
 
 sessions_without_progress: 0
 task_status_snapshot:

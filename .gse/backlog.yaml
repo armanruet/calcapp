@@ -26,7 +26,7 @@ items:
 
   - id: TASK-002
     title: "Guard localStorage read and write errors"
-    description: "Closes RVW-5: neither getItem nor setItem is guarded, so a storage error (quota, private mode) throws before navigate('/') and loses the expense."
+    description: "Closes RVW-5: neither getItem nor setItem is guarded, so a storage error (quota, private mode) throws before navigate('/') and loses the expense. Design amendments DS-01/DS-03: the read guard re-validates dates with parseExpenseDate and bounds date/id length, and a dropped-row read copies the raw blob to calcapp.expenses.rejected before any later write."
     artefact_type: code
     sprint: 1
     priority: must
@@ -42,7 +42,7 @@ items:
     git: {branch: "gse/sprint-01/feat/storage-error-guard", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
     github_issue: null
     created: "2026-11-28T19:44:00"
-    updated: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:48:00"
 
   - id: TASK-003
     title: "Safe expense id without crypto.randomUUID"
