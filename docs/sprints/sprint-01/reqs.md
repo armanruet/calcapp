@@ -6,7 +6,7 @@ gse:
   elicitation_summary: "User (beginner learner, own words): 'The app already does what I need for now — I add an expense, I see the list, I delete one. What I want this round is that it doesn't break. If I type a date with a space in it, or something silly like yesterday, it should tell me instead of quietly dropping my expense from the month total. If the browser refuses to save (I once saw a quota exceeded message), I don't want to lose what I just typed. And on my old iPad at home, adding an expense crashed the page. Also: I'd like that with a thousand expenses the list still opens fast — under 200 ms.' Agent reformulation: 5 themes — (1) dates validated and normalised, (2) storage failures reported, never silent loss, (3) add flow works without crypto.randomUUID, (4) dashboard lists 1,000 expenses in < 200 ms, (5) error messages say what to do next."
   traces:
     derives_from: [PLN-001]
-    decided_by: [DEC-003, DEC-006]
+    decided_by: [DEC-003, DEC-006, DEC-012]
   status: approved
   created: "2026-11-28"
   updated: "2026-11-28"
@@ -35,8 +35,9 @@ reported is the first one that fails.
 - **Priority:** Must
 - **Acceptance Criteria:**
   1. **Given** the date field holds `" 2026-11-10 "` (leading and trailing spaces), **when** I submit the form, **then** the expense is stored with date exactly `"2026-11-10"` and it counts in the current month total (test freezes the clock with `vi.setSystemTime` on a date inside that month).
-  2. **Given** the date field holds `"yesterday"`, **when** I submit the form with an otherwise valid amount and category, **then** nothing is stored, the date field has `aria-invalid="true"`, the other fields do not, and the message reads `Date must be YYYY-MM-DD`.
+  2. **Given** the date field is left empty, **when** I submit the form with an otherwise valid amount and category, **then** nothing is stored, the date field has `aria-invalid="true"`, the other fields do not, focus moves to the date input, and the message reads `Enter a date` (amended after the UX pass: a native `type="date"` control cannot produce a malformed value, so "empty" is the only reachable UI failure).
   3. **Given** any date v0.1 accepted — a string matching `^\d{4}-\d{2}-\d{2}$` — **when** I submit it, **then** it is still accepted and listed exactly as before (regression guard; the accepted set for v0.2 is the shape only).
+  4. **Given** `validateExpense` receives a raw value, **when** it is `" 2026-11-10 "`, **then** the returned date is the trimmed `"2026-11-10"`; when it is `"yesterday"` or `"2026-02-30"`, **then** it fails on the date field (unit-level: the widget cannot produce these, the storage boundary and any future import path can).
 - **Open technical questions:**
   - Calendar validity of a well-shaped date (`2026-02-30`, `2026-13-01`) — rejected or accepted? → `OQ-001`, resolved in DESIGN.
 - **Traces:** derives_from (TASK-001) | tested_by (—)
@@ -50,8 +51,9 @@ reported is the first one that fails.
 - **Priority:** Must
 - **Acceptance Criteria:**
   1. **Given** `localStorage.setItem` throws (quota exceeded, private mode), **when** I submit a valid expense, **then** the URL stays `/add`, the form still shows the amount, category and date I typed, a `role="alert"` message reads `Could not save this expense — nothing was lost, try again.`, and storage is unchanged.
-  2. **Given** `localStorage.getItem` throws, **when** the dashboard loads, **then** it renders a distinct error state — `role="alert"` reading `Could not read your expenses — reload the page.` — with **no fabricated total**, and it does not reuse the genuine `No expenses yet` empty state.
+  2. **Given** `localStorage.getItem` throws, **or** the stored value is present but unreadable (invalid JSON, or not an array), **when** the dashboard loads, **then** it renders a distinct error state — `role="alert"` reading `Could not read your expenses — your data is still in this browser. Open CalcApp in a normal window.` — with **no fabricated total**, and it does not reuse the genuine `No expenses yet` empty state (amended after the UX pass: "reload" was a recovery loop, and unreadable data was being shown as empty).
   3. **Given** storage works normally, **when** I submit a valid expense, **then** exactly one expense is stored and the app lands on `/` with it listed (regression guard — v0.1 behaviour preserved).
+  4. **Given** `localStorage.setItem` throws while deleting, **when** I confirm the delete, **then** the row stays listed and a `role="alert"` reads `Could not delete this expense — it is still listed.` (added after the UX pass: delete was the one unguarded write).
 - **Open technical questions:**
   - Is a `role="alert"` message enough, or must the failure retry automatically once? → Gate before PRODUCE.
 - **Traces:** derives_from (TASK-002) | tested_by (—)

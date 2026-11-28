@@ -8,7 +8,7 @@ gse:
   traces:
     derives_from: [REQ-001, REQ-002, REQ-003, REQ-101, DES-001, DES-004, DES-005]
     implements: [REQ-001, REQ-002, REQ-003]
-  status: draft
+  status: approved
   created: "2026-11-28"
   updated: "2026-11-28"
 ---
@@ -72,15 +72,18 @@ Dashboard, read failed                    Dashboard, genuinely empty
 ┌───────────────────────────┐             ┌───────────────────────────┐
 │  CalcApp                  │             │  CalcApp                  │
 │  ┌ Could not read your ──┐│             │  Total: 0.00 €            │
-│  │ expenses — reload the ││             │  No expenses yet          │
-│  │ page. ────────────────┘│             │                           │
-│  (no total line)          │             │                           │
+│  │ expenses — your data  ││             │  No expenses yet          │
+│  │ is still in this      ││             │                           │
+│  │ browser. Open CalcApp ││             │                           │
+│  │ in a normal window. ──┘│             │                           │
 └───────────────────────────┘             └───────────────────────────┘
    role="alert", no rows                     the existing v0.1 empty state
 ```
 
 Interactions: the two states never share copy — that is the REQ-002 AC2 rule (RQ-03 fix).
-A reload is the offered recovery.
+The recovery names a *cause-agnostic* next step instead of "reload", which would loop when
+storage itself is blocked (UX-01). Present-but-unreadable data lands in the left state, not
+the right one (UX-02).
 
 ### TASK-003 — Safe id (no UI surface)
 
@@ -115,8 +118,27 @@ _Not applicable — no network surface in this sprint (static SPA, `localStorage
 
 ## UX Notes
 
-_Filled by the UX heuristic pass (Step 2.5 of `/gse:preview`)._
+_UX heuristic pass (Step 2.5 of `/gse:preview`): Nielsen + WCAG AA, 8 findings._
+
+| ID | Sev | Finding | Disposition |
+|---|---|---|---|
+| UX-01 | HIGH | "reload the page" loops when storage is blocked | **Amended** — copy states the data is still in the browser and names a normal window |
+| UX-02 | HIGH | Corrupt/unreadable storage rendered as the genuine empty state (fake `0.00 €`) | **Amended** — `{ok:false, reason:'unreadable'}` + the alert state above |
+| UX-03 | HIGH | 1,000 flat rows, no search/filter → scroll or find only; ~2,000 tab stops | **Recorded** — pool TASK-008 (search/filter first, windowing second) |
+| UX-04 | MEDIUM | `Total: 42.50 €` has no period scope while the list spans months | **Deferred** to REVIEW — relabelling re-specifies an existing assertion |
+| UX-05 | MEDIUM | One error at a time, no visible styling → serial correction | **Amended** — focus moves to the offending input on submit |
+| UX-06 | MEDIUM | The date alert described a format `type="date"` cannot produce | **Amended** — UI copy `Enter a date`; shape/calendar rules stay at the boundary (unit-tested) |
+| UX-07 | MEDIUM | Delete write was unguarded, unlike Add | **Amended** — REQ-002 AC4 + alert `Could not delete this expense — it is still listed.` |
+| UX-08 | LOW | "try again" has no durable path when the cause persists | **Deferred** to REVIEW — needs a cause-specific message policy |
+
+**Accepted, not fixed in this sprint:** the app remains unstyled (no visual error styling) —
+focus management replaces it as the visible affordance; WCAG level stays deferred.
 
 ## Inform-tier Decisions
 
-_Recorded at closure (Step 4)._
+Recorded at closure (Step 4) — accepted as-is:
+
+1. **Static wireframes, not a scaffold** — the app is already scaffolded; a second minimal scaffold would be throwaway code (variant Gate deviation, justified above).
+2. Error copy kept as **one sentence per state**, no illustration or icon — there is no styling layer to place them in.
+3. The 1,000-row preview shows the **whole list**, not a truncated sample, so the REQ-101 budget is previewed at its real size.
+4. TASK-003 was previewed as a **behaviour trace**, not a wireframe — it has no visual surface.

@@ -87,9 +87,17 @@ workflow_observations:
     timestamp: "2026-11-28T19:48:00"
     sprint: 1
     summarized: false
+  - axis: process_deviation
+    moment: "/gse:preview closure"
+    observation: "Preview variant Gate recommended 'scaffold' for domain=web; agent took 'static' because the project is already scaffolded — recorded as an inform-tier decision in preview.md."
+    evidence: "preview.md#Preview-Variant; config.yaml project.domain=web"
+    severity: info
+    timestamp: "2026-11-28T19:52:00"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:design"
-last_activity_timestamp: "2026-11-28T19:48:00"
+last_activity: "/gse:preview"
+last_activity_timestamp: "2026-11-28T19:52:00"
 
 activity_history:
   - activity: plan
@@ -104,6 +112,10 @@ activity_history:
     completed_at: "2026-11-28T19:48:00"
     sprint: 1
     notes: "DES-001..006, DEC-007..011, 6 interface contracts; OQ-001..003 resolved; security pass DS-01..06 triaged"
+  - activity: preview
+    completed_at: "2026-11-28T19:52:00"
+    sprint: 1
+    notes: "preview_variant static; UX pass 8 findings (3 HIGH) → REQ-001/002 and DES-002/004/005 amended (DEC-012); TASK-008 added to pool"
 
 sessions_without_progress: 0
 task_status_snapshot:

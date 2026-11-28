@@ -100,9 +100,9 @@ imports another component; no domain module imports React or `localStorage`.
   1. Treat a read error as an empty list — indistinguishable from "no expenses yet", hides existing data (the RQ-03 defect).
   2. A distinct error state with `role="alert"` and no total; `useMemo` for the sorted list and the month total.
   3. Move the list into a virtualised table — a rendering library is out of scope (pinned stack).
-- **Decision:** Option 2.
+- **Decision:** Option 2, with the copy fixed by the UX pass: `Could not read your expenses — your data is still in this browser. Open CalcApp in a normal window.` The **delete path uses `trySaveExpenses`** too, and on failure keeps the row listed with `Could not delete this expense — it is still listed.`
 - **Rationale:** The error state is the requirement; memoisation is what keeps a 1,000-row re-render from re-sorting on every keystroke elsewhere.
-- **Trade-offs:** Two early returns in `Home`; no pagination or virtualisation, so REQ-101's budget rests on a single sort + map pass.
+- **Trade-offs:** Two early returns in `Home`; no pagination or virtualisation, so REQ-101's budget rests on a single sort + map pass. The total keeps no period label in this sprint (UX-04 deferred to REVIEW, because relabelling re-specifies an existing assertion).
 - **Implements:** REQ-002, REQ-101
 - **Status:** accepted
 
@@ -167,7 +167,8 @@ domain module imports React or the DOM.
 ### Interface: `tryLoadExpenses` / `trySaveExpenses` (C2 → C4/C6)
 
 - **Contract:**
-  - `tryLoadExpenses() -> { ok: true; expenses: Expense[] } | { ok: false; reason: 'unavailable' }`
+  - `tryLoadExpenses() -> { ok: true; expenses: Expense[] } | { ok: false; reason: 'unavailable' | 'unreadable' }`
+    (`unavailable` = a `getItem` exception; `unreadable` = the key holds something that is not a JSON array)
   - `trySaveExpenses(list: readonly ExpenseDraft[]) -> { ok: true } | { ok: false; reason: 'unavailable' }`
 - **Output:** `expenses` is filtered — rows failing `isStoredExpense` are dropped, never thrown
 - **Errors:** any exception from `getItem`/`setItem`/`JSON.parse` becomes `{ ok: false }`; a corrupt-JSON read stays `{ ok: true, expenses: [] }` (v0.1 contract)
@@ -189,7 +190,7 @@ domain module imports React or the DOM.
 ### Interface: `ExpenseForm` props (C5)
 
 - **Contract:** `onAdd: (draft: ExpenseDraft) => { ok: true } | { ok: false; reason: 'unavailable' }`
-- **Behaviour:** on `{ ok: false }` render `role="alert"` with `Could not save this expense — nothing was lost, try again.`, keep the field values, do not navigate (navigation belongs to `AddExpense`)
+- **Behaviour:** on `{ ok: false }` render `role="alert"` with `Could not save this expense — nothing was lost, try again.`, keep the field values, do not navigate (navigation belongs to `AddExpense`). On a validation failure, **focus moves to the offending input** (UX-05: with no styling, the native focus ring is the only visible marker)
 
 ## Data Model
 
@@ -224,6 +225,14 @@ _Design-layer security pass (Step 5.5 of `/gse:design`), OWASP Top 10 + CWE. Thr
 | DS-06 | LOW | React escaping is the only XSS barrier (A05/CWE-1021) | Deferred to DEPLOY: add `Content-Security-Policy: script-src 'self'` and `X-Content-Type-Options: nosniff` at nginx |
 
 **Positive controls confirmed:** strict date pattern + UTC round-trip; fixed literal strings in `role="alert"`; no `dangerouslySetInnerHTML`; ids used only as React keys and delete selectors; absence of authn/authz/CSRF/SQL-injection surface is by design, not a gap.
+
+## Usability Follow-ups (from the preview UX pass)
+
+| ID | Finding | Where it goes |
+|---|---|---|
+| UX-03 | A flat 1,000-row list with no search/filter makes rows hard to locate; ~2,000 tab stops for keyboard users | **TASK-008** in the pool (search/filter first, windowing second) |
+| UX-04 | `Total: 42.50 €` has no period scope while the list shows every month | REVIEW (IMPL tier) — relabelling re-specifies an existing assertion |
+| UX-08 | "try again" offers no durable path when the cause is persistent (quota, private window) | REVIEW — needs a cause-specific message policy |
 
 ## Inform-tier Decisions
 

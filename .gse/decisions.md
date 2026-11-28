@@ -128,3 +128,14 @@
 - **Consequences:** Now — a tampered or pathological store can still slow the dashboard; REQ-101 protects the normal 1,000-row case only. 3 months — if the pool grows an import feature, the cap becomes mandatory. 1 year — a quota policy is likely needed anyway (the ~5 MB ceiling is real).
 - **Reversibility:** Low cost. **Review trigger:** first import/bulk-entry feature, or a user report of a stalled dashboard.
 - **Traces:** derives_from: [REQ-101, DS-02] | impacts: [DES-002]
+
+### DEC-012 — Preview UX pass amended two requirements and two design decisions
+
+- **Sprint:** 1 | **Type:** behavioral | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:preview
+- **Decision:** REQ-001 AC2/AC4, REQ-002 AC2/AC4, DES-002, DES-004 and DES-005 are amended as recorded during PREVIEW; REQ-101 is unchanged and TASK-008 enters the pool for the 1,000-row usability gap.
+- **Context:** The UX heuristic pass returned 3 HIGH findings (UX-01 recovery loop, UX-02 corrupt storage shown as empty, UX-03 unscannable long list) and 5 MEDIUM/LOW. HIGH findings block the preview Gate until the artefact is amended.
+- **Options considered:** (1) amend prototype + requirement + design (taken) / (2) amend only the wireframe copy, leaving REQ/DES stale / (3) accept the findings and proceed / (4) discuss.
+- **Rationale:** Amending only the wireframe would have left the requirement and the test spec contradicting the approved prototype — the exact "preview proves nothing" failure the activity exists to prevent. UX-06 also showed that two of REQ-001's scenarios are not reachable through a native `type="date"` control, so the requirement now separates UI-reachable failures from boundary-level rules.
+- **Consequences:** Now — TASK-001/TASK-002 absorb slightly more work (focus management, delete guard, unreadable state) at unchanged point estimates. 3 months — the requirement set is honest about what the UI can produce. 1 year — UX-04 and UX-08 return at REVIEW; UX-03 is a pool TASK, not folklore.
+- **Reversibility:** Medium cost (requirement edits already committed once).
+- **Traces:** derives_from: [REQ-001, REQ-002, UX-01, UX-02, UX-05, UX-06, UX-07] | impacts: [DES-002, DES-004, DES-005, TASK-001, TASK-002, TASK-008]

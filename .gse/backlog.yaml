@@ -6,7 +6,7 @@
 items:
   - id: TASK-001
     title: "Validate and normalise expense dates"
-    description: "Closes RVW-3 and RVW-4: the date is checked trimmed but stored untrimmed, and any non-empty string is accepted, so ' 2026-11-10 ' or 'yesterday' is stored and then silently dropped from the monthly total."
+    description: "Closes RVW-3 and RVW-4: the date is checked trimmed but stored untrimmed, and any non-empty string is accepted, so ' 2026-11-10 ' or 'yesterday' is stored and then silently dropped from the monthly total. Design amendments: UI-reachable failure is the empty date (copy 'Enter a date'), shape/calendar rules live in parseExpenseDate and are unit-tested, and focus moves to the offending field (UX-05, UX-06)."
     artefact_type: code
     sprint: 1
     priority: must
@@ -22,7 +22,7 @@ items:
     git: {branch: "gse/sprint-01/feat/expense-dates", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
     github_issue: null
     created: "2026-11-28T19:44:00"
-    updated: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:52:00"
 
   - id: TASK-002
     title: "Guard localStorage read and write errors"
@@ -146,3 +146,23 @@ items:
     github_issue: null
     created: "2026-11-28T19:44:00"
     updated: "2026-11-28T19:44:00"
+
+  - id: TASK-008
+    title: "Dashboard search/filter for long lists"
+    description: "UX-03 from the sprint-1 preview: with 1,000 rows in a flat list, scroll or browser-find is the only way to locate an expense and keyboard users face ~2,000 tab stops. Add a text filter and a category filter before considering windowing."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [REQ-101]
+    acceptance_criteria: "With 1,000 expenses, typing part of a category or amount narrows the list without a full re-sort, the total updates to the filtered set, and the empty-filter state is distinct from the empty-store state."
+    status: open
+    requires_review: true
+    origin: review
+    origin_ref: "docs/sprints/sprint-01/preview.md#UX-03"
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:52:00"
+    updated: "2026-11-28T19:52:00"
