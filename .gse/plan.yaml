@@ -42,8 +42,11 @@ workflow:
     - activity: preview
       completed_at: "2026-11-28T19:52:00"
       notes: "Static preview of 3 new states + 2 walkthroughs; UX pass 8 findings → 3 HIGH fixed by amending REQ-001/REQ-002 and DES-002/004/005 (DEC-012); UX-03 → TASK-008 pool"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: tests
+      completed_at: "2026-11-28T19:53:00"
+      notes: "test-strategy.md: 22 TST (9 unit / 10 integration / 1 performance / 2 policy) from REQ ACs + DES + DEC; TST-SPEC pass (≥20 drafted) 1 MEDIUM + 2 LOW, all triaged; no HIGH → PRODUCE unblocked; E2E 0 this sprint (DEC-008)"
+  active: produce
+  pending: [review, deliver]
   skipped:
     - activity: collect
       reason: "Not run — project adopted at v0.1; backlog seeded from docs/review.md and npm audit"
@@ -51,12 +54,16 @@ workflow:
       reason: "Not run — project adopted at v0.1; gap analysis deferred to REQS on the three selected findings"
 
 coherence:
-  last_evaluated: "2026-11-28T19:52:00"
+  last_evaluated: "2026-11-28T19:53:00"
   scope_changes:
     - timestamp: "2026-11-28T19:42:00"
       trigger: plan-gate
       description: "Selection reduced from 6 tasks / 9 pts to 3 tasks / 5 pts; TASK-004, TASK-005, TASK-006 returned to the pool (user instruction: sprint delivered tomorrow)"
       budget_impact: "-4 pts"
+    - timestamp: "2026-11-28T19:53:00"
+      trigger: tests
+      description: "TESTS authored a 22-TST surface (coach: no estimate covers it) and the two 2-pt tasks grew to absorb the security amendments (read re-validation, length bounds, rejected-blob backup, focus management). Points stay 2/2/1 per DEC-003; DELIVER will book 5/5 consumed. Noted, not re-estimated — one-day window."
+      budget_impact: "0 pts (accepted, not re-estimated)"
   alerts: []
 
 risks:
@@ -68,4 +75,4 @@ risks:
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
 created: "2026-11-28T19:42:00"
-updated: "2026-11-28T19:52:00"
+updated: "2026-11-28T19:53:00"

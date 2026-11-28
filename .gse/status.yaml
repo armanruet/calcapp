@@ -95,9 +95,49 @@ workflow_observations:
     timestamp: "2026-11-28T19:52:00"
     sprint: 1
     summarized: false
+  - axis: quality_trends
+    moment: "/gse:tests closure"
+    observation: "TST-SPEC pass fired (22 TSTs ≥ 20): 1 MEDIUM (REQ-003 AC2 had no integration assertion → TST-019 added) + 2 LOW (trace/AC attribution → amended; TST-COVERAGE 0/22 expected under ATDD). No HIGH → PRODUCE unblocked."
+    evidence: "docs/sprints/sprint-01/review.md RVW-001..003; test-strategy.md amended"
+    severity: info
+    timestamp: "2026-11-28T19:53:00"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:tests closure"
+    observation: "Coach: the 22-TST surface and the security amendments are in no point estimate; DELIVER will book 5/5 while the sprint carried more. Noted in plan.yaml coherence, not re-estimated (one-day window)."
+    evidence: "plan.yaml coherence.scope_changes[-1]; backlog complexity 2/2/1"
+    severity: info
+    timestamp: "2026-11-28T19:53:00"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:tests closure"
+    observation: "Coach: TST-030/031/040 had no owner. Resolved — TST-040 owned by the TESTS activity (DEC-006), TST-030/031 materialized once at PRODUCE (ESLint overrides + tests/policy.test.ts, no product code), rest per owning TASK. Recorded in test-strategy.md Notes."
+    evidence: "test-strategy.md ## Notes (TST ownership); DEC-006"
+    severity: info
+    timestamp: "2026-11-28T19:53:00"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:tests closure"
+    observation: "Coach: 3-of-3 prior artefacts needed an independent pass; the [STRATEGY] tier did not trigger. Mitigated in practice — the TST-SPEC pass reviewed the whole strategy and found no HIGH. --review-strategy left available before PRODUCE."
+    evidence: "status.yaml quality_trends history; review.md"
+    severity: info
+    timestamp: "2026-11-28T19:53:00"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:tests closure"
+    observation: "Nothing new: the sprint's single deviation (DEC-004 branch naming) stays Gate-recorded; one occurrence is a record, not a pattern."
+    evidence: "decisions.md DEC-004; plan.yaml risks"
+    severity: info
+    timestamp: "2026-11-28T19:53:00"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:preview"
-last_activity_timestamp: "2026-11-28T19:52:00"
+last_activity: "/gse:tests"
+last_activity_timestamp: "2026-11-28T19:53:00"
 
 activity_history:
   - activity: plan
@@ -116,6 +156,10 @@ activity_history:
     completed_at: "2026-11-28T19:52:00"
     sprint: 1
     notes: "preview_variant static; UX pass 8 findings (3 HIGH) → REQ-001/002 and DES-002/004/005 amended (DEC-012); TASK-008 added to pool"
+  - activity: tests
+    completed_at: "2026-11-28T19:53:00"
+    sprint: 1
+    notes: "test-strategy.md: 22 TST (9 unit / 10 integration / 1 performance / 2 policy) from REQ ACs + DES + DEC; TST-SPEC pass 1 MEDIUM + 2 LOW (review.md); no HIGH; E2E 0 this sprint (DEC-008); executable tests materialized at PRODUCE (ATDD)"
 
 sessions_without_progress: 0
 task_status_snapshot:
