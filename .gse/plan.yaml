@@ -31,7 +31,7 @@ workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
   completed:
     - activity: plan
-      completed_at: "2026-11-28T19:45:00"
+      completed_at: "2026-11-28T19:42:00"
       notes: "PLN-001 created; selection reduced 6→3 tasks at the plan Gate (delivery due tomorrow)"
   active: reqs
   pending: [design, preview, tests, produce, review, deliver]
@@ -42,9 +42,9 @@ workflow:
       reason: "Not run — project adopted at v0.1; gap analysis deferred to REQS on the three selected findings"
 
 coherence:
-  last_evaluated: "2026-11-28T19:45:00"
+  last_evaluated: "2026-11-28T19:42:00"
   scope_changes:
-    - timestamp: "2026-11-28T19:45:00"
+    - timestamp: "2026-11-28T19:42:00"
       trigger: plan-gate
       description: "Selection reduced from 6 tasks / 9 pts to 3 tasks / 5 pts; TASK-004, TASK-005, TASK-006 returned to the pool (user instruction: sprint delivered tomorrow)"
       budget_impact: "-4 pts"
@@ -58,5 +58,5 @@ risks:
     likelihood: low
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
-created: "2026-11-28T19:45:00"
-updated: "2026-11-28T19:45:00"
+created: "2026-11-28T19:42:00"
+updated: "2026-11-28T19:42:00"
