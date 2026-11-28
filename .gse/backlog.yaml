@@ -1,0 +1,148 @@
+# GSE-One Unified Backlog
+# Single source of truth for all work items (TASK).
+# Items are either in the pool (sprint: null) or assigned to a sprint.
+# Seeded 2026-11-28 from docs/review.md (v0.1 review) and the npm audit — COLLECT/ASSESS were not run this session.
+
+items:
+  - id: TASK-001
+    title: "Validate and normalise expense dates"
+    description: "Closes RVW-3 and RVW-4: the date is checked trimmed but stored untrimmed, and any non-empty string is accepted, so ' 2026-11-10 ' or 'yesterday' is stored and then silently dropped from the monthly total."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [RVW-3, RVW-4]
+    acceptance_criteria: "A leading/trailing-space date is stored trimmed, a non-ISO date (e.g. 'yesterday') is rejected with a message on the date field, and dates already accepted by v0.1 keep working."
+    status: planned
+    requires_review: true
+    origin: review
+    origin_ref: "docs/review.md#RVW-3"
+    git: {branch: "gse/sprint-01/feat/expense-dates", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-002
+    title: "Guard localStorage read and write errors"
+    description: "Closes RVW-5: neither getItem nor setItem is guarded, so a storage error (quota, private mode) throws before navigate('/') and loses the expense."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [RVW-5]
+    acceptance_criteria: "When setItem throws, the user stays on the form with a visible message and no expense is lost silently; when getItem throws, the dashboard renders the empty state instead of a blank page."
+    status: planned
+    requires_review: true
+    origin: review
+    origin_ref: "docs/review.md#RVW-5"
+    git: {branch: "gse/sprint-01/feat/storage-error-guard", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-003
+    title: "Safe expense id without crypto.randomUUID"
+    description: "Closes RVW-6: crypto.randomUUID() needs a secure context; over plain HTTP (vite preview --host 0.0.0.0) or older Safari it is undefined and submit throws."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-6]
+    acceptance_criteria: "With crypto.randomUUID undefined, adding an expense still stores one row with a non-empty unique id and navigates to the dashboard."
+    status: planned
+    requires_review: true
+    origin: review
+    origin_ref: "docs/review.md#RVW-6"
+    git: {branch: "gse/sprint-01/feat/safe-expense-id", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-004
+    title: "Strengthen storage tests for wrong-shape JSON"
+    description: "Closes RVW-7: every storage case uses id-less drafts and 'corrupt JSON' only means a parse error, so the wrong-shape guard added for RVW-1 is only tested through ad-hoc cases."
+    artefact_type: test
+    sprint: null
+    priority: should
+    complexity: 2
+    traces:
+      implements: []
+      derives_from: [RVW-7]
+    acceptance_criteria: "tests/storage.test.ts covers valid-JSON-wrong-shape (object, string, null, number, mixed rows), round-trips a real id, and no existing case is weakened."
+    status: open
+    requires_review: true
+    origin: review
+    origin_ref: "docs/review.md#RVW-7"
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-005
+    title: "Route errorElement and unknown-path page"
+    description: "Closes RVW-11: no errorElement, so unknown paths and render errors show the default error screen or a blank page."
+    artefact_type: code
+    sprint: null
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-11]
+    acceptance_criteria: "An unknown path renders a page with a link back to the dashboard, and a route error renders the same shell instead of a blank screen."
+    status: open
+    requires_review: true
+    origin: review
+    origin_ref: "docs/review.md#RVW-11"
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-006
+    title: "Tidy the four LOW test findings"
+    description: "Closes RVW-8, RVW-9, RVW-10, RVW-12: one tautological assertion, one test rendering the real router, one flow asserted only halfway, one redeclared type."
+    artefact_type: test
+    sprint: null
+    priority: could
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [RVW-8, RVW-9, RVW-10, RVW-12]
+    acceptance_criteria: "The four tests are tightened or removed with a stated reason, the suite stays green, and no assertion is weakened."
+    status: open
+    requires_review: false
+    origin: review
+    origin_ref: "docs/review.md#RVW-8"
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"
+
+  - id: TASK-007
+    title: "Spike: assess the vitest security upgrade"
+    description: "2 critical npm audit findings (@vitest/coverage-v8, vitest) are dev-only but block a clean audit. AGENTS.md pins the stack, so the upgrade must be scoped before it is decided."
+    artefact_type: spike
+    sprint: null
+    priority: should
+    complexity: 2
+    complexity_cap: 3
+    traces:
+      implements: []
+      derives_from: [DEC-005]
+    acceptance_criteria: "A note states which fix version clears the 2 critical findings, what breaks in Vitest 4 config/API, and a go/no-go recommendation — no code change merged."
+    status: open
+    requires_review: false
+    deliverable: false
+    outcome: null
+    origin: user
+    origin_ref: null
+    git: {branch: null, branch_status: null, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    github_issue: null
+    created: "2026-11-28T19:44:00"
+    updated: "2026-11-28T19:44:00"

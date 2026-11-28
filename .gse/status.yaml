@@ -1,0 +1,96 @@
+# GSE-One Project Status
+# Auto-maintained by the GSE-One agent. Do not edit manually.
+# Schema aligned with current spec (see VERSION file at repository root)
+
+gse_version: "0.93.5"
+current_sprint: 1
+current_phase: LC01
+
+# Session pause state (set by /gse:pause, cleared by /gse:resume)
+session_paused: false
+pause_checkpoint: ""
+
+health:
+  score: 0.0
+  dimensions:
+    requirements_coverage: 0
+    test_pass_rate: 0
+    design_debt: 0
+    review_findings: 0
+    complexity_budget: 0
+    traceability: 0
+    git_hygiene: 0
+    ai_integrity: 0
+  last_computed: ""
+
+consecutive_acceptances: 0
+pushback_dismissed: 0
+
+fix_attempts_on_current_symptom: 0
+
+counters_last_write: ""
+
+activity_start_sha: ""
+
+learning_preambles: []
+
+detected_gaps: []
+
+profile_drift_signals: {}
+
+workflow_observations:
+  - axis: profile_calibration
+    moment: "/gse:go after recovery check"
+    observation: "First session on an existing 36-commit project with no GSE state: baseline as sprint 0 and retro-map existing code into REQ/TASKs rather than re-planning from scratch."
+    evidence: "36 commits, 7 test files, health all 0, no backlog/REQs"
+    severity: info
+    timestamp: "2026-11-28T19:39:00"
+    sprint: 0
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:go after recovery check"
+    observation: "2 critical npm audit findings in dev-only deps (vitest, @vitest/coverage-v8); stack pinned by AGENTS.md — record a deferring DEC at the first sprint plan, keep dependency_audit on."
+    evidence: "npm audit --json: critical 2, moderate 8"
+    severity: info
+    timestamp: "2026-11-28T19:39:00"
+    sprint: 0
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:go after recovery check"
+    observation: "Branch convention conflict: config git.branch_prefix=gse produces gse/sprint-NN/feat/... while AGENTS.md and existing branches (main, mywork) use feat/... off the main line — align before /gse:produce."
+    evidence: "config.yaml git.strategy=worktree, branch_prefix=gse; AGENTS.md rule 3-4"
+    severity: info
+    timestamp: "2026-11-28T19:39:00"
+    sprint: 0
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:plan --strategic closure"
+    observation: "Sprint 1 opened without COLLECT/ASSESS (both recorded as skipped); selection reduced 6→3 tasks / 5 pts at the plan Gate for a one-day delivery. REQS is next and is a Hard prerequisite before PRODUCE."
+    evidence: "plan.yaml workflow.skipped; coherence.scope_changes[-1] budget_impact -4 pts"
+    severity: info
+    timestamp: "2026-11-28T19:45:00"
+    sprint: 1
+    summarized: false
+
+last_activity: "/gse:plan"
+last_activity_timestamp: "2026-11-28T19:45:00"
+
+activity_history:
+  - activity: plan
+    completed_at: "2026-11-28T19:45:00"
+    sprint: 1
+    notes: "PLN-001 created: 3 tasks / 5 pts (TASK-001, TASK-002, TASK-003); collect+assess skipped; selection reduced 6→3 at the Gate"
+
+sessions_without_progress: 0
+task_status_snapshot:
+  TASK-001: planned
+  TASK-002: planned
+  TASK-003: planned
+  TASK-004: open
+  TASK-005: open
+  TASK-006: open
+  TASK-007: open
+
+review_findings_open: 0
+
+audit_history: []

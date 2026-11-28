@@ -20,3 +20,6 @@ npm-debug.log*
 .DS_Store
 !.env.example
 coverage
+
+# GSE-One machine-specific state
+.gse/local/

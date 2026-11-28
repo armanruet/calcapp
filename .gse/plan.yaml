@@ -1,0 +1,62 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+
+version: 1
+id: "PLN-001"
+sprint: 1
+mode: full
+status: active
+goal: "v0.2 — make the add-expense path robust (3 MEDIUM code findings from the v0.1 review)"
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 2
+    branch: gse/sprint-01/feat/expense-dates
+  - id: TASK-002
+    order: 2
+    complexity: 2
+    branch: gse/sprint-01/feat/storage-error-guard
+  - id: TASK-003
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/feat/safe-expense-id
+
+budget:
+  total: 5                       # capacity: 10 (config.yaml complexity.budget_per_sprint)
+  consumed: 0
+  remaining: 5
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: plan
+      completed_at: "2026-11-28T19:45:00"
+      notes: "PLN-001 created; selection reduced 6→3 tasks at the plan Gate (delivery due tomorrow)"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped:
+    - activity: collect
+      reason: "Not run — project adopted at v0.1; backlog seeded from docs/review.md and npm audit"
+    - activity: assess
+      reason: "Not run — project adopted at v0.1; gap analysis deferred to REQS on the three selected findings"
+
+coherence:
+  last_evaluated: "2026-11-28T19:45:00"
+  scope_changes:
+    - timestamp: "2026-11-28T19:45:00"
+      trigger: plan-gate
+      description: "Selection reduced from 6 tasks / 9 pts to 3 tasks / 5 pts; TASK-004, TASK-005, TASK-006 returned to the pool (user instruction: sprint delivered tomorrow)"
+      budget_impact: "-4 pts"
+  alerts: []
+
+risks:
+  - description: "One-day delivery window for 3 code tasks with TDD — any unknown in localStorage error simulation eats the margin"
+    likelihood: medium
+    mitigation: "TASK-003 (1 pt) is droppable; the two 2-pt tasks need no new dependency"
+  - description: "Branch naming deviates from AGENTS.md `feat/…` convention (DEC-004)"
+    likelihood: low
+    mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
+
+created: "2026-11-28T19:45:00"
+updated: "2026-11-28T19:45:00"
