@@ -46,7 +46,8 @@ describe('ExpenseForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(onAdd).not.toHaveBeenCalled()
-    expect(screen.getByRole('alert')).toHaveTextContent('Date is required')
+    // Copy re-specified by REQ-001 AC2 / UX-06: an empty date says what to do.
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a date')
     expect(screen.getByLabelText('Date')).toHaveAttribute('aria-invalid', 'true')
 
     fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
@@ -55,5 +56,22 @@ describe('ExpenseForm', () => {
     expect(onAdd).toHaveBeenCalledTimes(1)
     expect(onAdd).toHaveBeenCalledWith({ amount: 42.5, category: 'Food', date: '2026-11-10' })
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  // TST-011 — REQ-001 AC2: an empty date is the only UI-reachable failure, and
+  // the offending field is marked and focused.
+  it('TST-011 marks only the date field, focuses it and says Enter a date', () => {
+    const onAdd = vi.fn()
+    render(<ExpenseForm onAdd={onAdd} />)
+
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(onAdd).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a date')
+    expect(screen.getByLabelText('Date')).toHaveAttribute('aria-invalid', 'true')
+    expect(screen.getByLabelText('Amount')).not.toHaveAttribute('aria-invalid')
+    expect(screen.getByLabelText('Category')).not.toHaveAttribute('aria-invalid')
+    expect(screen.getByLabelText('Date')).toHaveFocus()
   })
 })
