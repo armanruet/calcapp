@@ -32,6 +32,35 @@ describe('validateExpense', () => {
     if (!result.ok) expect(result.message).toMatch(/amount/i)
   })
 
+  // TST-006 — the amount boundary rule (v0.1 data model: finite and > 0).
+  it('TST-006 accepts the smallest valid amount, 0.01', () => {
+    const result = validateExpense({ amount: 0.01, category: 'Food', date: '2026-11-10' })
+
+    expect(result).toEqual({
+      ok: true,
+      value: { amount: 0.01, category: 'Food', date: '2026-11-10' },
+    })
+  })
+
+  it.each([0, -0.01, -1, 'abc', Number.NaN, Number.POSITIVE_INFINITY])(
+    'TST-006 rejects the amount %j',
+    (amount) => {
+      const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
+
+      expect(result.ok).toBe(false)
+      if (!result.ok) expect(result.field).toBe('amount')
+    },
+  )
+
+  it('TST-006 normalises a string amount of 0.01', () => {
+    const result = validateExpense({ amount: '0.01', category: 'Food', date: '2026-11-10' })
+
+    expect(result).toEqual({
+      ok: true,
+      value: { amount: 0.01, category: 'Food', date: '2026-11-10' },
+    })
+  })
+
   it('rejects an empty category', () => {
     const result = validateExpense({ amount: 42.5, category: '', date: '2026-11-10' })
 
