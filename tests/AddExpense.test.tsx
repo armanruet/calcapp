@@ -9,11 +9,18 @@ import { loadExpenses, STORAGE_KEY } from '../src/storage'
 // development must not save the expense twice.
 function renderAddPage() {
   const router = createMemoryRouter(routes, { initialEntries: ['/add'] })
-  render(
+  return render(
     <StrictMode>
       <RouterProvider router={router} />
     </StrictMode>,
   )
+}
+
+function fillAndAdd(amount = '42.5') {
+  fireEvent.change(screen.getByLabelText('Amount'), { target: { value: amount } })
+  fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+  fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 }
 
 describe('add expense flow', () => {
@@ -85,6 +92,43 @@ describe('add expense flow', () => {
       expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
     } finally {
       spy.mockRestore()
+    }
+  })
+
+  // TST-017 — REQ-003 AC1: adding still works when the browser has no secure id
+  // generator (old Safari / plain HTTP), and two ids stay distinct.
+  it('TST-017 adds without crypto.randomUUID and keeps two ids distinct', () => {
+    vi.stubGlobal('crypto', {})
+    try {
+      const first = renderAddPage()
+      fillAndAdd()
+      first.unmount()
+
+      renderAddPage()
+      fillAndAdd('7.5')
+
+      const stored = loadExpenses()
+      expect(stored).toHaveLength(2)
+      expect(typeof stored[0].id).toBe('string')
+      expect(stored[0].id).not.toBe('')
+      expect(stored[0].id).not.toBe(stored[1].id)
+      expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  // TST-019 — REQ-003 AC2: when crypto.randomUUID is present, its value is what
+  // gets stored.
+  it('TST-019 stores exactly the id crypto.randomUUID returned', () => {
+    vi.stubGlobal('crypto', { randomUUID: () => 'uuid-from-spy' })
+    try {
+      renderAddPage()
+      fillAndAdd()
+
+      expect(loadExpenses()[0].id).toBe('uuid-from-spy')
+    } finally {
+      vi.unstubAllGlobals()
     }
   })
 })
