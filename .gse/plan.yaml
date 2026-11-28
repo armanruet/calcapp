@@ -48,7 +48,10 @@ workflow:
     - activity: produce
       completed_at: "2026-11-28T20:01:00"
       notes: "TASK-001/002/003 produced TDD (red→green) on gse/sprint-01/feat/*, each merged into integration; TST-006/030/031/040 produced as test infrastructure (REQ-101 has no TASK, DEC-006). 41→93 tests, lint+build clean. All 3 tasks at status review."
-  active: review
+    - activity: review
+      completed_at: "2026-11-28T20:05:00"
+      notes: "6 isolated perspectives + devil's advocate. 28 findings: 1 HIGH (RVW-005 corrupt-JSON shown as empty), 6 MEDIUM open, 16 LOW open; 4 resolved, 1 refused (RVW-024, DEC-013). TASK-001/002 → fixing, TASK-003 → reviewed. fix inserted into workflow."
+  active: fix
   pending: [deliver]
   skipped:
     - activity: collect
@@ -67,7 +70,13 @@ coherence:
       trigger: tests
       description: "TESTS authored a 22-TST surface (coach: no estimate covers it) and the two 2-pt tasks grew to absorb the security amendments (read re-validation, length bounds, rejected-blob backup, focus management). Points stay 2/2/1 per DEC-003; DELIVER will book 5/5 consumed. Noted, not re-estimated — one-day window."
       budget_impact: "0 pts (accepted, not re-estimated)"
-  alerts: []
+    - timestamp: "2026-11-28T20:05:00"
+      trigger: review
+      description: "7 open findings (1 HIGH, 6 MEDIUM) → fix inserted at the head of workflow.pending (Sprint Plan Maintenance Step 1.2). TASK-001/002 set to fixing; TASK-003 reviewed."
+      budget_impact: "0 pts (fix is unbudgeted remediation)"
+  alerts:
+    - "budget_pressure: 5/5 pts consumed (100%) with fix + deliver remaining"
+    - "review_findings: 1 HIGH open (RVW-005) — DELIVER blocked until FIX or an acceptance DEC"
 
 risks:
   - description: "One-day delivery window for 3 code tasks with TDD — any unknown in localStorage error simulation eats the margin"
@@ -78,4 +87,4 @@ risks:
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
 created: "2026-11-28T19:42:00"
-updated: "2026-11-28T20:01:00"
+updated: "2026-11-28T20:05:00"

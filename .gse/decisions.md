@@ -139,3 +139,14 @@
 - **Consequences:** Now — TASK-001/TASK-002 absorb slightly more work (focus management, delete guard, unreadable state) at unchanged point estimates. 3 months — the requirement set is honest about what the UI can produce. 1 year — UX-04 and UX-08 return at REVIEW; UX-03 is a pool TASK, not folklore.
 - **Reversibility:** Medium cost (requirement edits already committed once).
 - **Traces:** derives_from: [REQ-001, REQ-002, UX-01, UX-02, UX-05, UX-06, UX-07] | impacts: [DES-002, DES-004, DES-005, TASK-001, TASK-002, TASK-008]
+
+### DEC-013 — Review finding RVW-024 refused as out of scope
+
+- **Sprint:** 1 | **Type:** scope-shaping | **Tier:** Gate | **Date:** 2026-11-28 | **Activity:** /gse:review
+- **Decision:** The MEDIUM `[AI-INTEGRITY]` finding **RVW-024** — "v0.1 rows written with untrimmed dates are silently dropped on read, and design.md's 'No migration' claim is false for that input class" — is **refused by the user**, with the stated reason *"out of scope for this sprint."* The finding is closed as `refused` and does not count toward `review_findings_open`.
+- **Context:** the devil's advocate pass (P16) surfaced the migration consequence of the TASK-002 read guard (`isStoredExpense` drops any stored date > 10 chars or failing `parseExpenseDate`). The user was shown the three most severe findings (RVW-005 HIGH, RVW-006 MEDIUM, RVW-024 MEDIUM) and refused the least severe of the three.
+- **Options considered:** (1) accept the finding and open a fix task / (2) **refuse as out of scope** (taken) / (3) discuss.
+- **Rationale:** the user's explicit instruction is the refusal reason. The sprint's committed scope was the three add-expense-path findings (DEC-003); reconciling pre-existing stored data is a migration concern they do not cover.
+- **Consequences:** Now — the silent-drop behaviour for pre-existing untrimmed rows remains; the finding stays visible in `review.md` as refused. 3 months — if a user reports a missing old expense, this DEC is the origin record. 1 year — data migration/normalisation stays unowned unless a future sprint picks it up.
+- **Reversibility:** Low cost (a read-normalisation change).
+- **Traces:** derives_from: [RVW-024, REQ-002] | impacts: [DES-002, TASK-002]
