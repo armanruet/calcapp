@@ -33,8 +33,11 @@ workflow:
     - activity: plan
       completed_at: "2026-11-28T19:42:00"
       notes: "PLN-001 created; selection reduced 6→3 tasks at the plan Gate (delivery due tomorrow)"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-11-28T19:43:00"
+      notes: "5 REQs (3 FR with Given/When/Then, REQ-101 perf NFR, REQ-102 no-regression); 11 analyst findings resolved or deferred; 3 OQs routed to DESIGN"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped:
     - activity: collect
       reason: "Not run — project adopted at v0.1; backlog seeded from docs/review.md and npm audit"
@@ -42,7 +45,7 @@ workflow:
       reason: "Not run — project adopted at v0.1; gap analysis deferred to REQS on the three selected findings"
 
 coherence:
-  last_evaluated: "2026-11-28T19:42:00"
+  last_evaluated: "2026-11-28T19:43:00"
   scope_changes:
     - timestamp: "2026-11-28T19:42:00"
       trigger: plan-gate
@@ -59,4 +62,4 @@ risks:
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
 created: "2026-11-28T19:42:00"
-updated: "2026-11-28T19:42:00"
+updated: "2026-11-28T19:43:00"

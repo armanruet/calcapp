@@ -65,3 +65,16 @@
 - **Rationale:** The vulnerable packages are dev-only (never in the shipped `dist/` bundle or the nginx image), so exposure is limited to the developer machine and CI; an unbudgeted major-version bump inside a one-day sprint is the larger risk.
 - **Consequences:** Now — audit stays red with 2 critical findings, visible at every `/gse:go`. 3 months — the spike decides the fix version, or records a documented risk acceptance. 1 year — dev-tooling only; no customer-facing exposure, but a pinned test runner ages.
 - **Traces:** derives_from: [PLN-001]
+
+### DEC-006 — REQ-101 (performance) carries no dedicated sprint TASK
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-11-28
+- **Decision:** REQ-101 ("1,000 expenses listed in < 200 ms") is a `must` requirement of sprint 1 but gets no backlog TASK; its measurement is produced by the sprint's existing `tests` activity (already in `plan.yaml.workflow.pending`). A failing measurement raises a fix TASK at that moment.
+- **Context:** The `requirements-analyst` flagged REQ-101 as an orphan requirement (RQ-01, HIGH) — no owner, no branch, no delivery slot. The obvious repair (a 4th sprint TASK, 1 pt) contradicts the user's explicit cap of 3 tasks for a one-day sprint (DEC-003).
+- **Options considered:** (1) add TASK-008 [test] to sprint 1, 6/10 pts / (2) verify through the TESTS activity, no new TASK (taken) / (3) drop REQ-101 to the pool / (4) discuss.
+- **Rationale:** Option 1 re-opens a scope decision the user closed hours earlier; option 3 discards a stated `must`. Option 2 keeps the requirement enforceable (the TESTS activity is a Hard prerequisite before PRODUCE) at zero budget cost, and fails loudly if the app cannot meet the target.
+- **Consequences:** Now — REQ-101 is verifiable without touching the 3-task cap. 3 months — if the jsdom environment cannot honour a 200 ms budget, OQ-002's DESIGN resolution must pick a real-browser harness, which costs test-infrastructure effort later. 1 year — performance requirements owned by a workflow activity rather than a TASK are a pattern worth generalising, or abandoning if REVIEW cannot see them.
+- **Traces:** derives_from: [PLN-001, REQ-101]
