@@ -8,7 +8,7 @@ current_phase: LC02
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: true
-pause_checkpoint: "checkpoint-2026-11-28-1947.yaml"
+pause_checkpoint: "checkpoint-2026-11-28-2011.yaml"
 
 health:
   score: 6.3
@@ -191,9 +191,33 @@ workflow_observations:
     timestamp: "2026-11-28T20:05:00"
     sprint: 1
     summarized: false
+  - axis: sustainability
+    moment: "/gse:pause"
+    observation: "Coach: one continuous session carried the whole sprint-1 lifecycle (7 activities) and consumed 100% of the 5-pt budget, leaving an unbudgeted FIX and a blocked DELIVER. Advise resuming in a fresh session and closing the sprint (FIX → DELIVER) before opening sprint 2, to preserve the COMPOUND step."
+    evidence: "plan.yaml budget 5/5; workflow.active=fix"
+    severity: medium
+    timestamp: "2026-11-28T20:11:00"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    observation: "Coach: sprint 1 was scoped 6→3 tasks / 5 pts to meet a deadline, not from measured velocity, and carried an unestimated 22-TST surface plus unbudgeted remediation. Size sprint 2 with test infrastructure and remediation counted explicitly."
+    evidence: "plan.yaml coherence.scope_changes; DEC-003"
+    severity: low
+    timestamp: "2026-11-28T20:11:00"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    observation: "Coach skip: reported at /gse:review closure; nothing new. Same skip for workflow_health, quality_trends, process_deviation, profile_calibration and pedagogy (pedagogy fires at activity start)."
+    evidence: "coach /gse:pause report"
+    severity: info
+    timestamp: "2026-11-28T20:11:00"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:review"
-last_activity_timestamp: "2026-11-28T20:05:00"
+last_activity: "/gse:health"
+last_activity_timestamp: "2026-11-28T20:08:00"
 
 activity_history:
   - activity: plan
