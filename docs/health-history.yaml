@@ -1,0 +1,20 @@
+# GSE-One health history — one row per health computation (sprint close / review).
+# Appended by /gse:health Step 6. Read by /gse:health --trend.
+gse:
+  type: health-history
+  created: "2026-11-28"
+  updated: "2026-11-28"
+history:
+  - sprint: 1
+    date: "2026-11-28"
+    moment: "post-review"
+    overall: 6.3
+    dimensions:
+      requirements_coverage: 10
+      test_pass_rate: 10
+      design_debt: 5.0
+      review_findings: 0
+      complexity_budget: 0
+      traceability: 10
+      git_hygiene: 8.3
+      ai_integrity: 7.2
