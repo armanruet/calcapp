@@ -7,8 +7,8 @@ current_sprint: 1
 current_phase: LC02
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false
-pause_checkpoint: ""
+session_paused: true
+pause_checkpoint: "checkpoint-2026-11-28-1947.yaml"
 
 health:
   score: 0.0

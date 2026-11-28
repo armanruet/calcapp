@@ -1,0 +1,35 @@
+# GSE-One Session Checkpoint
+# Created by /gse:pause. Read by /gse:resume.
+
+timestamp: "2026-11-28T19:47:29"
+user: "Nicolas"
+last_task: "none — sprint 1 fully planned (REQS, DESIGN, PREVIEW done), no task started"
+note: "Next activity is TESTS (test strategy + validation tests from the REQ acceptance criteria, incl. the REQ-101 jsdom perf test: 1,000 rows < 200 ms, median of 5). PRODUCE then starts on TASK-001 (gse/sprint-01/feat/expense-dates). Standing constraints: 3 tasks / 5 pts, delivery tomorrow, protect_main restored, branch naming gse/sprint-01/... (DEC-004). Do not skip DESIGN-derived rules: UI must use tryLoadExpenses/trySaveExpenses, not the v0.1 wrappers (DES-002)."
+
+status_snapshot:
+  current_phase: LC02
+  current_sprint: 1
+  last_activity: "/gse:preview"
+  last_activity_timestamp: "2026-11-28T19:52:00"
+  health_score: 0.0
+
+backlog_sprint_snapshot:
+  tasks:
+    TASK-001:
+      status: planned
+      complexity: 2
+      branch: gse/sprint-01/feat/expense-dates
+    TASK-002:
+      status: planned
+      complexity: 2
+      branch: gse/sprint-01/feat/storage-error-guard
+    TASK-003:
+      status: planned
+      complexity: 1
+      branch: gse/sprint-01/feat/safe-expense-id
+
+git_state:
+  current_branch: main
+  head: "c4c3b97b862533fa26a993e0c7caea17775e373e"
+  clean: true
+  worktrees: []
