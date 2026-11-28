@@ -15,11 +15,11 @@ items:
       implements: [REQ-001]
       derives_from: [RVW-3, RVW-4]
     acceptance_criteria: "A leading/trailing-space date is stored trimmed, a non-ISO date (e.g. 'yesterday') is rejected with a message on the date field, and dates already accepted by v0.1 keep working."
-    status: planned
+    status: review
     requires_review: true
     origin: review
     origin_ref: "docs/review.md#RVW-3"
-    git: {branch: "gse/sprint-01/feat/expense-dates", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-01/feat/expense-dates", branch_status: active, worktree: ".worktrees/sprint-01-feat-expense-dates", worktree_status: active, last_commit: "2943681", uncommitted_changes: 0}
     github_issue: null
     created: "2026-11-28T19:44:00"
     updated: "2026-11-28T19:52:00"
@@ -35,11 +35,11 @@ items:
       implements: [REQ-002]
       derives_from: [RVW-5]
     acceptance_criteria: "When setItem throws, the user stays on the form with a visible message and no expense is lost silently; when getItem throws, the dashboard renders the empty state instead of a blank page."
-    status: planned
+    status: review
     requires_review: true
     origin: review
     origin_ref: "docs/review.md#RVW-5"
-    git: {branch: "gse/sprint-01/feat/storage-error-guard", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-01/feat/storage-error-guard", branch_status: active, worktree: ".worktrees/sprint-01-feat-storage-error-guard", worktree_status: active, last_commit: "7de569e", uncommitted_changes: 0}
     github_issue: null
     created: "2026-11-28T19:44:00"
     updated: "2026-11-28T19:48:00"
@@ -55,11 +55,11 @@ items:
       implements: [REQ-003]
       derives_from: [RVW-6]
     acceptance_criteria: "With crypto.randomUUID undefined, adding an expense still stores one row with a non-empty unique id and navigates to the dashboard."
-    status: planned
+    status: review
     requires_review: true
     origin: review
     origin_ref: "docs/review.md#RVW-6"
-    git: {branch: "gse/sprint-01/feat/safe-expense-id", branch_status: planned, worktree: null, worktree_status: null, last_commit: null, uncommitted_changes: 0}
+    git: {branch: "gse/sprint-01/feat/safe-expense-id", branch_status: active, worktree: ".worktrees/sprint-01-feat-safe-expense-id", worktree_status: active, last_commit: "e2afa28", uncommitted_changes: 0}
     github_issue: null
     created: "2026-11-28T19:44:00"
     updated: "2026-11-28T19:44:00"

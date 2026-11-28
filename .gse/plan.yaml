@@ -24,8 +24,8 @@ tasks:
 
 budget:
   total: 5                       # capacity: 10 (config.yaml complexity.budget_per_sprint)
-  consumed: 0
-  remaining: 5
+  consumed: 5
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -45,8 +45,11 @@ workflow:
     - activity: tests
       completed_at: "2026-11-28T19:53:00"
       notes: "test-strategy.md: 22 TST (9 unit / 10 integration / 1 performance / 2 policy) from REQ ACs + DES + DEC; TST-SPEC pass (≥20 drafted) 1 MEDIUM + 2 LOW, all triaged; no HIGH → PRODUCE unblocked; E2E 0 this sprint (DEC-008)"
-  active: produce
-  pending: [review, deliver]
+    - activity: produce
+      completed_at: "2026-11-28T20:01:00"
+      notes: "TASK-001/002/003 produced TDD (red→green) on gse/sprint-01/feat/*, each merged into integration; TST-006/030/031/040 produced as test infrastructure (REQ-101 has no TASK, DEC-006). 41→93 tests, lint+build clean. All 3 tasks at status review."
+  active: review
+  pending: [deliver]
   skipped:
     - activity: collect
       reason: "Not run — project adopted at v0.1; backlog seeded from docs/review.md and npm audit"
@@ -75,4 +78,4 @@ risks:
     mitigation: "Task Branch: lines carry the real branch names; DELIVER merges integration into main"
 
 created: "2026-11-28T19:42:00"
-updated: "2026-11-28T19:53:00"
+updated: "2026-11-28T20:01:00"

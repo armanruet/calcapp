@@ -11,17 +11,17 @@ session_paused: true
 pause_checkpoint: "checkpoint-2026-11-28-1947.yaml"
 
 health:
-  score: 0.0
+  score: 0.56
   dimensions:
-    requirements_coverage: 0
-    test_pass_rate: 0
+    requirements_coverage: 1     # 5/5 must REQs have passing tests
+    test_pass_rate: 1            # 93/93
     design_debt: 0
-    review_findings: 0
-    complexity_budget: 0
-    traceability: 0
-    git_hygiene: 0
-    ai_integrity: 0
-  last_computed: ""
+    review_findings: 0           # no open HIGH/MEDIUM code findings
+    complexity_budget: 0.5       # 5/10 consumed
+    traceability: 1              # every commit carries Traces:
+    git_hygiene: 1
+    ai_integrity: 0              # adversarial review not yet run (REVIEW pending)
+  last_computed: "2026-11-28T20:01:00"
 
 consecutive_acceptances: 0
 pushback_dismissed: 0
@@ -135,9 +135,41 @@ workflow_observations:
     timestamp: "2026-11-28T19:53:00"
     sprint: 1
     summarized: false
+  - axis: quality_trends
+    moment: "/gse:produce closure"
+    observation: "TDD red→green per task. The deterministic TST cross-check at sprint close caught one declared test never materialised (TST-006, the amount boundary the user named) — added. Two existing tests were re-specified with documented reasons (storage non-list → unreadable; ExpenseForm mocks → widened onAdd), none weakened."
+    evidence: "git log integration; tests/expense.test.ts TST-006; commits 7854907, 7de569e"
+    severity: info
+    timestamp: "2026-11-28T20:01:00"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:produce closure"
+    observation: "Worktree strategy used per task with a node_modules symlink (no per-worktree install). Each green task was merged into integration before REVIEW because TASK-002 depends on TASK-001 (DES-002 reuses parseExpenseDate) — a documented early-merge deviation. --no-ff merge commits keep the RED/GREEN history."
+    evidence: "git worktree list; integration log 7831efc, 790afe2, 67e321a"
+    severity: info
+    timestamp: "2026-11-28T20:01:00"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:produce closure"
+    observation: "3/3 tasks produced, budget 5/5 consumed. Test count 41 → 93 (+52: TST-001..019, 030/031, 040, 006). TST-030/031/040 had no backlog TASK; produced as test infrastructure on integration (DEC-006/DEC-010)."
+    evidence: "plan.yaml budget; integration test run 93 passed"
+    severity: info
+    timestamp: "2026-11-28T20:01:00"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:produce closure"
+    observation: "PRODUCE ran inline in the orchestrator session, not as isolated per-task sub-agents — a deliberate deviation for observability in a non-interactive session (the user asked to see each failing test before the code)."
+    evidence: "session transcript; produce SKILL Execution Model"
+    severity: info
+    timestamp: "2026-11-28T20:01:00"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:tests"
-last_activity_timestamp: "2026-11-28T19:53:00"
+last_activity: "/gse:produce"
+last_activity_timestamp: "2026-11-28T20:01:00"
 
 activity_history:
   - activity: plan
@@ -160,12 +192,16 @@ activity_history:
     completed_at: "2026-11-28T19:53:00"
     sprint: 1
     notes: "test-strategy.md: 22 TST (9 unit / 10 integration / 1 performance / 2 policy) from REQ ACs + DES + DEC; TST-SPEC pass 1 MEDIUM + 2 LOW (review.md); no HIGH; E2E 0 this sprint (DEC-008); executable tests materialized at PRODUCE (ATDD)"
+  - activity: produce
+    completed_at: "2026-11-28T20:01:00"
+    sprint: 1
+    notes: "TASK-001 (REQ-001 dates), TASK-002 (REQ-002 storage errors), TASK-003 (REQ-003 safe id) — each red→green on its feature branch and merged into integration; TST-006/030/031/040 as test infrastructure. 93 tests, lint+build clean. All 3 tasks at status review."
 
 sessions_without_progress: 0
 task_status_snapshot:
-  TASK-001: planned
-  TASK-002: planned
-  TASK-003: planned
+  TASK-001: review
+  TASK-002: review
+  TASK-003: review
   TASK-004: open
   TASK-005: open
   TASK-006: open

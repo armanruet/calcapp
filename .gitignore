@@ -23,3 +23,6 @@ coverage
 
 # GSE-One machine-specific state
 .gse/local/
+
+# GSE-One git worktrees (one per active task; cleaned up at DELIVER)
+.worktrees/

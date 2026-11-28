@@ -19,8 +19,8 @@ gse:
 | CRITICAL | 0     | 0        | 0         |
 | HIGH     | 0     | 0        | 0         |
 | MEDIUM   | 1     | 1        | 0         |
-| LOW      | 2     | 1        | 1         |
-| **Total**| 3     | 2        | 1         |
+| LOW      | 3     | 2        | 1         |
+| **Total**| 4     | 3        | 1         |
 
 _No HIGH findings → `/gse:produce` is **not** blocked (spec §6.5, TST-SPEC tier)._
 
@@ -66,3 +66,31 @@ The `[STRATEGY]` tier did not trigger (domain not security-sensitive, budget 10 
 - **Action:** re-run this cross-check at REVIEW (`[IMPL]` tier) once the three task branches
   are merged, where a non-zero match is required. PRODUCE must name each executable test after
   its TST-NNN (stated in `test-strategy.md` Notes).
+
+## Findings raised during PRODUCE
+
+### RVW-004 [LOW] [TST-SPEC] — TST-010's spaced-date scenario is not UI-reachable
+
+- **Status:** resolved (test re-specified; wording to be reconciled at REVIEW)
+- **Location:** `test-strategy.md §TST-010`
+- **Detail:** REQ-001 AC1 says the date *field* holds `" 2026-11-10 "`, but the control is a
+  native `type="date"`, which cannot hold surrounding spaces (the same limitation REQ-001 AC2
+  acknowledges). The scenario is therefore not reachable through the DOM.
+- **Resolution:** the executable test asserts the reachable path (a submitted date is stored
+  and counted in the month total); the trim rule itself stays at unit level (TST-001, TST-005),
+  exactly as REQ-001 AC4 states.
+- **Remaining:** the `test-strategy.md` wording for TST-010 still says "spaced date"; reconcile
+  it at REVIEW (strategy-tier edit, not a produce-time change).
+
+## PRODUCE summary (TASK-001..003 + test infrastructure)
+
+- **TASK-001** (REQ-001): `parseExpenseDate` (trim → shape → calendar round-trip) + focus
+  management. 41 → 64 tests.
+- **TASK-002** (REQ-002): `tryLoadExpenses`/`trySaveExpenses` outcomes, distinct dashboard
+  read-error state, guarded delete, rejected-blob backup. 64 → 72 tests.
+- **TASK-003** (REQ-003): `src/id.ts` fallback id. 72 → 78 tests.
+- **Test infrastructure** (no owning TASK): TST-006 (amount boundary), TST-030/031 (policy),
+  TST-040 (performance, median 44.1 ms < 200 ms). 78 → 93 tests.
+- **Re-specified existing tests** (REQ-102 AC2, recorded in commit bodies): storage non-list
+  JSON → `unreadable`; ExpenseForm mocks → widened `onAdd`; `Date is required` → `Enter a date`.
+- **Deterministic TST cross-check:** 22/22 declared TSTs implemented.
