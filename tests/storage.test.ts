@@ -1,5 +1,13 @@
+import { vi } from 'vitest'
 import type { ExpenseDraft } from '../src/expense'
-import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
+import {
+  loadExpenses,
+  saveExpenses,
+  STORAGE_KEY,
+  REJECTED_KEY,
+  tryLoadExpenses,
+  trySaveExpenses,
+} from '../src/storage'
 
 const expenses: ExpenseDraft[] = [
   { amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -30,14 +38,17 @@ describe('saveExpenses and loadExpenses', () => {
     expect(loadExpenses()).toEqual([])
   })
 
-  // Valid JSON is not necessarily a list of expenses: the dashboard spreads and
-  // sorts what it gets, so a wrong shape must not leave this function.
+  // Re-specified by REQ-002 AC2 / DES-002 (was: "returns an empty list"): valid
+  // JSON that is not a list is *unreadable*, not empty — the dashboard must not
+  // show a fabricated 0.00 € for it (UX-02). The v0.1 wrapper keeps its contract
+  // by throwing.
   it.each(['{}', '"hello"', 'null', '42', '{"expenses": []}'])(
-    'returns an empty list when the stored JSON is not a list (%s)',
+    'TST-014 treats non-list JSON as unreadable (%s)',
     (raw) => {
       localStorage.setItem(STORAGE_KEY, raw)
 
-      expect(loadExpenses()).toEqual([])
+      expect(tryLoadExpenses()).toEqual({ ok: false, reason: 'unreadable' })
+      expect(() => loadExpenses()).toThrow('storage unavailable')
     },
   )
 
@@ -66,5 +77,75 @@ describe('saveExpenses and loadExpenses', () => {
     saveExpenses([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
 
     expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
+  })
+})
+
+// REQ-002 — the storage boundary reports outcomes instead of throwing (DES-002).
+describe('tryLoadExpenses / trySaveExpenses', () => {
+  // TST-013 (unit side) — a getItem exception is an outcome, not a crash.
+  it('TST-013 reports unavailable when getItem throws', () => {
+    const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked')
+    })
+    try {
+      expect(tryLoadExpenses()).toEqual({ ok: false, reason: 'unavailable' })
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  // TST-012 (unit side) — a setItem exception leaves the stored value untouched.
+  it('TST-012 reports unavailable when setItem throws and changes nothing', () => {
+    localStorage.setItem(STORAGE_KEY, 'kept')
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota')
+    })
+    try {
+      expect(trySaveExpenses(expenses)).toEqual({ ok: false, reason: 'unavailable' })
+    } finally {
+      spy.mockRestore()
+    }
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('kept')
+  })
+
+  // TST-009 — stored data is re-validated with the same rule as form input, and
+  // lengths are bounded (DS-01).
+  it('TST-009 drops rows that fail re-validation and keeps the valid ones', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'ok', amount: 1, category: 'Food', date: '2026-11-10' },
+        { amount: 1, category: 'Food', date: '2026-11-10' },
+        { id: 'impossible', amount: 1, category: 'Food', date: '2026-02-30' },
+        { id: 'too-long-date', amount: 1, category: 'Food', date: '2026-11-10 ' },
+        { id: 'x'.repeat(65), amount: 1, category: 'Food', date: '2026-11-10' },
+        { id: 'nan', amount: Number.NaN, category: 'Food', date: '2026-11-10' },
+      ]),
+    )
+
+    expect(tryLoadExpenses()).toEqual({
+      ok: true,
+      expenses: [
+        { id: 'ok', amount: 1, category: 'Food', date: '2026-11-10' },
+        { amount: 1, category: 'Food', date: '2026-11-10' },
+      ],
+    })
+  })
+
+  // TST-018 — a read that drops rows backs up the raw blob before any later
+  // write can overwrite it (DS-03).
+  it('TST-018 copies the raw blob to calcapp.expenses.rejected when a read drops rows', () => {
+    const raw = JSON.stringify([
+      { id: 'ok', amount: 1, category: 'Food', date: '2026-11-10' },
+      { id: 'bad', amount: 0, category: 'Food', date: '2026-11-10' },
+    ])
+    localStorage.setItem(STORAGE_KEY, raw)
+
+    tryLoadExpenses()
+
+    expect(localStorage.getItem(REJECTED_KEY)).toBe(raw)
+
+    trySaveExpenses([{ amount: 1, category: 'Food', date: '2026-11-10' }])
+    expect(localStorage.getItem(REJECTED_KEY)).toBe(raw)
   })
 })

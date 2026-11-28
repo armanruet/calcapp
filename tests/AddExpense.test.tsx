@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { vi } from 'vitest'
 import { routes } from '../src/App'
-import { loadExpenses } from '../src/storage'
+import { loadExpenses, STORAGE_KEY } from '../src/storage'
 
 // Render the real routes at /add inside StrictMode: the double render in
 // development must not save the expense twice.
@@ -17,7 +17,7 @@ function renderAddPage() {
 }
 
 describe('add expense flow', () => {
-  it('stores the submitted expense once and returns to the dashboard', () => {
+  it('TST-015 stores the submitted expense once and returns to the dashboard', () => {
     renderAddPage()
 
     fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
@@ -57,6 +57,34 @@ describe('add expense flow', () => {
       expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     } finally {
       vi.useRealTimers()
+    }
+  })
+
+  // TST-012 — REQ-002 AC1 / DES-004: a refused write keeps the user on the form
+  // with what they typed, and loses nothing.
+  it('TST-012 keeps the user on the form with the typed values when the save fails', () => {
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota')
+    })
+
+    try {
+      renderAddPage()
+
+      fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.50' } })
+      fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+      fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+      expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Could not save this expense — nothing was lost, try again.',
+      )
+      expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+      expect(screen.getByLabelText('Category')).toHaveValue('Food')
+      expect(screen.getByLabelText('Date')).toHaveValue('2026-11-10')
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+    } finally {
+      spy.mockRestore()
     }
   })
 })
