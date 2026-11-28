@@ -124,3 +124,5 @@ directly, never commit secrets.
 ## Why
 
 Data stays in localStorage on purpose: v0.1 is single-user and offline, no backend until the plan needs one. Stored data is validated on load because a browser can hold anything under our key. The delete confirmation is a deliberate trade-off: one more click against losing data on a misclick.
+
+Day 3: under GSE-One.
